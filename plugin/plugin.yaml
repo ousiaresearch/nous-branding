@@ -1,0 +1,12 @@
+name: ektypoma
+version: "2.3.2"
+description: An image workbench for Hermes by Ousia Research, using your configured image provider.
+author: Ousia Research
+license: MIT
+homepage: https://github.com/ousiaresearch/nous-branding/tree/ektypoma-v2.3.2/plugin
+requires_hermes: ">=1.0.0"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []
+capabilities: []
