@@ -1,57 +1,40 @@
-# nous-branding
+# Ektypoma for Hermes
 
-**Nous Research visual brand identity skill for Hermes Agent.**
+Ektypoma is an image workbench for Hermes Desktop and Webapp. Pick a print-inspired style, write a brief, and generate with the image provider already set up in your Hermes profile. Choose **Glyph Imprint** when you want to render the result as D30, ASCII, or Braille in your browser without another model call.
 
-Generates images matching the Nous Research aesthetic: underground technical-art imprint, xerox decay, risograph grain, constrained duotone palettes, and the `NOUS` mark printed into the artifact.
+[Hermes Marketplace](https://hermesagent.com/marketplace/ektypoma) · [Releases](https://github.com/ousiaresearch/nous-branding/releases) · [Legacy Codex skill](LEGACY.md)
 
-## Style Lanes
+![The Ektypoma workbench in Hermes Webapp, with the Cedar Signal brief and The Canopy Opens beside it](docs/assets/ektypoma-cedar-workbench.png)
 
-| Lane | Description |
-|---|---|
-| **Retro Media Interface Relic** | Recovered desktop/media-player UI artifacts |
-| **Analog Newspaper Direct Response** | Classified ads, mail-order inserts, coupons |
-| **Ornate Hermetic Print Artifact** | Alchemical broadsides, seals, Victorian engravings |
-| **Cyanotype Surveillance City** | Blue monochrome urban evidence stills |
-| **Network Diagram Primitive** | Civic infrastructure / agent society maps |
-| **Veiled Classical Artifact** | Close-cropped museum fragment scans |
-| **Planetary Broadcast Identity** | Satellite-era institutional communications |
-| **Manufactured Multiples** | Repeated branded product arrays |
-| **Motorsport Sponsor Field Research** | Rally sponsor-livery field photography |
+*The Canopy Opens*, shown in Hermes Webapp using a replay of a saved provider image. [Media credits](https://github.com/ousiaresearch/nous-branding/blob/2ebc4156796ae867dd0ecb4e9151816a6d50755a/plugin/docs/MEDIA.md)
 
-## Generation Pipeline
+## Install
 
-Two-stage, Codex-only:
+Use Hermes 1.0.0 or newer, with image generation configured for the profile you want to use. Install **Ektypoma** from its [community listing in Hermes Marketplace](https://hermesagent.com/marketplace/ektypoma), or run:
 
-1. **Generation** — `codex exec` with lane-specific style references attached via `-i`
-2. **Post-processing** — `scripts/postprocess.py --mode imprint` (14 analog-print effects)
-
-## Installation
-
-Copy to your Hermes skills directory:
-
-```bash
-cp -r nous-branding ~/.hermes/skills/creative/
+```sh
+hermes plugins install ektypoma
 ```
 
-Or install via `hermes skills install` (if published to a skills hub).
+Enable it in **Plugins**, then open **Ektypoma** in the sidebar. Pick a style and an aspect ratio, enter a subject, and click **Generate image**. If the provider returns a different ratio, Ektypoma tells you rather than cropping the image or trying again. See the [installation guide](https://github.com/ousiaresearch/nous-branding/blob/2ebc4156796ae867dd0ecb4e9151816a6d50755a/plugin/docs/INSTALL.md) if it doesn't appear.
 
-## Prerequisites
+## Where your brief goes
 
-- [Codex CLI](https://github.com/openai/codex) installed and authenticated (`codex auth login`)
-- Python 3.11+ with Pillow (`pip install pillow`)
-- ChatGPT Plus subscription (required for Codex image generation)
+Hermes sends the brief to the image provider for your selected profile. If managed Krea refuses before creating a job and fallback is enabled, Hermes can send the same brief to FAL. Generation can use credits even if the request times out. Ektypoma doesn't retry automatically. [See how managed Krea fallback works](https://github.com/ousiaresearch/nous-branding/blob/2ebc4156796ae867dd0ecb4e9151816a6d50755a/plugin/docs/INSTALL.md#managed-krea-fallback).
 
-## Usage
+## Source and credit
 
-```
-Use the nous-branding skill to generate a xerox poster style image
-for a Nous Research v4.3 release announcement.
-```
+The catalog installs [the pinned `plugin/` source](https://github.com/ousiaresearch/nous-branding/tree/2ebc4156796ae867dd0ecb4e9151816a6d50755a/plugin). The plugin code is [MIT-licensed](https://github.com/ousiaresearch/nous-branding/blob/2ebc4156796ae867dd0ecb4e9151816a6d50755a/plugin/LICENSE). Ektypoma is Ousia Research's independent take on Nous-inspired print styles, not an official Nous brand kit.
 
-## Reference Images
-
-All 30 reference images are co-located in `assets/references/`. No external path dependencies.
-
-## License
-
-MIT
+<p align="center">
+  <a href="https://ousiaresearch.xyz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/ousia-seal-masthead-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./docs/assets/ousia-seal-masthead-light.svg" />
+      <img src="./docs/assets/ousia-seal-masthead-light.svg" alt="Ousia Research — orbital seal with masthead" width="240" />
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <sub>Built by <a href="https://ousiaresearch.xyz">Ousia Research</a> · What we study, we build.</sub>
+</p>
