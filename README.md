@@ -8,6 +8,13 @@ Ektypoma is an image workbench for Hermes Desktop and Webapp. Pick a print-inspi
 
 *The Canopy Opens*, shown in Hermes Webapp using a replay of a saved provider image. [Media credits](https://github.com/ousiaresearch/nous-branding/blob/2ebc4156796ae867dd0ecb4e9151816a6d50755a/plugin/docs/MEDIA.md)
 
+## Choose an image tool
+
+- Use **Ektypoma** for a visual workbench in Hermes Desktop or Webapp, with print styles and glyph rendering.
+- Use **[Hermes Theia](https://github.com/ousiaresearch/hermes-theia-codex-vision)** if you work in the terminal and want Codex CLI image analysis, reference-guided generation, or batch generation.
+
+Theia is a separate skill. The [legacy Codex notes](LEGACY.md) in this repository describe the earlier `nous-branding` workflow.
+
 ## Install
 
 Use Hermes 1.0.0 or newer, with image generation configured for the profile you want to use. Install **Ektypoma** from its [community listing in Hermes Marketplace](https://hermesagent.com/marketplace/ektypoma), or run:
